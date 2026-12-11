@@ -1,0 +1,17 @@
+# Example only: merge into the Universal Forwarder's inputs.conf.
+# Confirm permissions and existing stanzas before enabling Security collection.
+
+[WinEventLog://Security]
+disabled = 0
+index = main
+renderXml = 1
+
+[WinEventLog://System]
+disabled = 0
+index = main
+renderXml = 1
+
+[WinEventLog://Application]
+disabled = 0
+index = main
+renderXml = 1
