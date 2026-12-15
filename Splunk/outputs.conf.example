@@ -1,0 +1,8 @@
+# Example only: same-machine Splunk Enterprise receiver.
+# Change the server address if Enterprise runs on another machine.
+
+[tcpout]
+defaultGroup = lab_receiver
+
+[tcpout:lab_receiver]
+server = 127.0.0.1:9997
