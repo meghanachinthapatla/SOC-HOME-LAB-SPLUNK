@@ -1,21 +1,22 @@
 # SOC L1 Home Lab – SIEM Monitoring & Threat Detection
 
-A hands-on, portfolio-ready home lab demonstrating entry-level Security Operations Center (SOC) workflows with Windows Event Logs, Splunk Universal Forwarder (UF), Splunk Enterprise, and optional Kali Linux log analysis.
+A hands-on SOC L1 learning project using Windows Event Logs, Splunk Universal Forwarder, Splunk Enterprise, and optional Kali Linux log analysis.
 
-> **Project status:** Lab blueprint and starter content. The Windows-to-Splunk ingestion path must be validated in the local environment before claiming that live events are being collected. Detection searches are examples and may require field-name adjustments based on the event data actually ingested.
+> **Project status:** This repository currently contains the lab blueprint, configuration examples, SPL searches, detection-rule documentation, and a simulated incident report. The Windows-to-Splunk ingestion path must be validated in the local environment before claiming that live events are being collected.
 
 ## Objectives
 
-- Collect and review Windows Security, System, and Application events.
-- Forward endpoint events to Splunk Enterprise.
-- Search authentication activity and identify suspicious patterns.
-- Triage findings, document evidence, and produce concise incident reports.
+- Understand and collect Windows Security, System, and Application events.
+- Configure a Splunk Universal Forwarder to send endpoint events to Splunk Enterprise.
+- Search authentication activity using SPL.
+- Review suspicious patterns and document investigation findings.
+- Practice SOC L1 triage, escalation, and incident reporting.
 - Extend monitoring to Linux authentication logs.
 
 ## Lab architecture
 
 ```text
-Windows 11 endpoint
+Windows endpoint
   ├── Security event log
   ├── System event log
   └── Application event log
@@ -23,21 +24,21 @@ Windows 11 endpoint
           v
 Splunk Universal Forwarder
           |
-          | TCP 9997 (configured receiving port)
+          | TCP 9997
           v
 Splunk Enterprise
-  ├── Index: main (starter example; use a dedicated index if desired)
+  ├── Event indexing
   ├── SPL searches
   ├── Detection logic
-  └── Investigation / incident reports
+  └── Investigation and incident reports
 
 Optional extension:
-Kali Linux authentication logs ──> approved log collection method ──> Splunk
+Kali Linux authentication logs -> approved collection method -> Splunk
 ```
 
 ## Tools and technologies
 
-- Windows 11 Event Viewer / Windows Event Logging
+- Windows Event Viewer / Windows Event Logging
 - Splunk Enterprise
 - Splunk Universal Forwarder
 - PowerShell
@@ -45,10 +46,10 @@ Kali Linux authentication logs ──> approved log collection method ──> Sp
 - Kali Linux (optional extension)
 - Git and GitHub
 
-## Repository map
+## Repository structure
 
 ```text
-SOC-L1-Home-Lab-Splunk/
+SOC-HOME-LAB-SPLUNK/
 ├── README.md
 ├── Documentation/
 │   ├── Project-Overview.md
@@ -69,26 +70,21 @@ SOC-L1-Home-Lab-Splunk/
 ├── Incident-Reports/
 │   ├── TEMPLATE.md
 │   └── SAMPLE-SIMULATED-Failed-Logons.md
-├── Screenshots/
-│   └── README.md
-└── .gitignore
+└── Screenshots/
+    └── README.md
 ```
 
 ## Setup overview
 
-1. Install Splunk Enterprise and Splunk Universal Forwarder on the Windows lab endpoint (or use separate lab machines).
+1. Install Splunk Enterprise and Splunk Universal Forwarder on the Windows lab endpoint, or use separate lab machines.
 2. Enable receiving in Splunk Enterprise on TCP port `9997`.
-3. Configure the Universal Forwarder to monitor Windows event logs and send data to the Enterprise receiver.
+3. Configure the Universal Forwarder to monitor Windows event logs and forward them to the Enterprise receiver.
 4. Restart the forwarder service.
 5. Verify the receiver port, forwarder configuration, and incoming events.
-6. Run the SPL searches in `Splunk/SPL-Queries.md`.
+6. Run the SPL searches in [Splunk/SPL-Queries.md](Splunk/SPL-Queries.md).
 7. Generate safe test activity on your own lab machine and document what actually happened.
 
-See [Installation Guide](Documentation/Installation-Guide.md) and [Troubleshooting](Documentation/Investigation-Workflow.md).
-
-## Starter configuration
-
-Example files are provided in `Splunk/`. They are templates, not proof of successful collection. Review paths, receiver address, index, permissions, and existing configuration before applying them. Do not overwrite an existing configuration blindly.
+See the [Installation Guide](Documentation/Installation-Guide.md) and [Investigation Workflow](Documentation/Investigation-Workflow.md).
 
 ## Example Windows Event IDs
 
@@ -120,19 +116,19 @@ Event availability and field names depend on Windows audit policy, event version
 
 ## Security and privacy
 
-This repository is intended for a controlled lab. Do not commit passwords, tokens, private keys, personal data, raw security logs containing sensitive details, or unredacted screenshots. Use sanitized examples. Keep the repository public only after reviewing every file.
+This repository is intended for a controlled lab. Do not commit passwords, tokens, private keys, personal data, raw security logs containing sensitive details, or unredacted screenshots. Use sanitized examples. Do not expose the Splunk receiving port to the public internet.
 
 ## Portfolio statement
 
-After completing and validating the lab, describe it accurately on your resume, for example:
+After completing and validating the lab, you can describe it accurately on your resume:
 
 > Built a home-based SOC monitoring lab using Windows Event Logs, Splunk Universal Forwarder, and Splunk Enterprise; developed SPL searches for authentication monitoring; investigated simulated security events; and documented triage findings and incident reports.
 
-Only claim activities you have personally completed and verified.
+Only claim activities you personally completed and verified. The sample incident report in this repository is explicitly simulated.
 
 ## Learning outcomes
 
-- Basic endpoint log collection and SIEM ingestion
+- Endpoint log collection and SIEM ingestion fundamentals
 - Windows authentication event interpretation
 - SPL searching, filtering, aggregation, and time bucketing
 - Entry-level alert triage and evidence documentation
